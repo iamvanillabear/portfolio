@@ -127,6 +127,14 @@ class PortfolioTests(unittest.TestCase):
         cards = [attrs for tag, attrs in self.elements if tag == "article" and
                  "recognition-card" in attrs.get("class", "").split()]
         self.assertEqual(len(cards), 3)
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        recognition = html.split('<section id="recognition"', 1)[1].split("</section>", 1)[0]
+        titles = ["Developer Program Member", "SQL (Intermediate)",
+                  "AI Fluency: Framework and foundations"]
+        self.assertEqual([recognition.index(title) for title in titles],
+                         sorted(recognition.index(title) for title in titles))
+        self.assertIn("Skills certification", recognition)
+        self.assertNotIn("VERIFIED SKILL", recognition)
 
     def test_pages_domain(self):
         self.assertEqual((ROOT / "CNAME").read_text().strip(), "nicolebenfell.com")
