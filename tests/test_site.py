@@ -30,6 +30,17 @@ class PortfolioTests(unittest.TestCase):
             if tag == "a" and attrs.get("href", "").startswith("#"):
                 self.assertIn(attrs["href"][1:], ids)
 
+    def test_legacy_bookmarks_preserved(self):
+        ids = {attrs["id"] for _, attrs in self.elements if "id" in attrs}
+        self.assertTrue({"summary", "resume", "expertise", "testimonials"}.issubset(ids))
+
+    def test_testimonial_carousel_preserves_six_reviews(self):
+        ids = {attrs["id"] for _, attrs in self.elements if "id" in attrs}
+        self.assertTrue({"review-track", "review-prev", "review-next", "review-position"}.issubset(ids))
+        reviews = [attrs for tag, attrs in self.elements if tag == "article" and
+                   "quote-card" in attrs.get("class", "").split()]
+        self.assertEqual(len(reviews), 6)
+
     def test_all_runtime_assets_local_and_present(self):
         for tag, attrs in self.elements:
             if tag in {"img", "script"}:

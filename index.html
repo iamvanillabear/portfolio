@@ -30,6 +30,7 @@
 </header>
 <main id="main">
 <section id="home" class="hero shell">
+  <span id="summary" class="legacy-anchor hero-anchor" aria-hidden="true"></span>
   <div class="hero-copy">
     <p class="eyebrow"><span class="pin"></span> Christchurch, New Zealand</p>
     <h1>Hi, I'm <span>Nicole.</span><br> I build software<br class="desktop-break"> that solves real problems.</h1>
@@ -80,14 +81,14 @@
     <article class="project secondary">
       <div class="project-art cards" aria-hidden="true"><div class="card-illustration"><div class="card-line"></div><div class="card-art"><div class="card-circle">TCG</div></div><div class="card-line long"></div><div class="card-line"></div></div><div class="recognition"><span>Card identification</span><strong>Identify the print</strong><div class="scan-progress"></div><span>Set · variant · finish</span></div><div class="art-caption">App concept illustration</div></div>
       <div class="project-detail"><p class="project-type">COMPUTER VISION · IN DEVELOPMENT</p><h3>Trading card scanner</h3>
-        <p>A mobile tool for collectors to identify trading cards, distinguish different printings and get indicative prices where pricing data is available. The goal is to reduce the amount of manual catalogue searching required.</p>
+        <p>A mobile app for collectors to search an offline card catalogue and confirm the exact printing. Camera recognition and dated market-price references are planned; the current version does not use a camera or show real prices.</p>
         <h4>Engineering focus</h4>
         <ul class="project-points">
-          <li>Offline card catalogue and exact set and card-number matching.</li>
-          <li>Camera and OCR recognition, with manual confirmation when printing or foil details are uncertain.</li>
-          <li>Price checks against third-party data, currency conversion and secure API key handling.</li>
+          <li>Implemented offline catalogue search and set/number matching, with confirmation of the printing.</li>
+          <li>Planned camera and OCR recognition, with manual confirmation when print or foil details are uncertain.</li>
+          <li>Planned price references with source, date and currency, rather than unsupported valuations.</li>
         </ul>
-        <div class="chips"><span>Flutter</span><span>Computer vision</span><span>Apple Vision</span><span>APIs</span></div>
+        <div class="chips"><span>Flutter</span><span>Dart</span><span>Offline catalogue</span><span>TCGdex</span></div>
         <div class="mini-demo" id="card-demo"><div class="demo-heading"><strong>Identify a printing</strong><span>SIMULATED</span></div><div class="demo-buttons" role="group" aria-label="Sample card capture"><button type="button" data-card="front" aria-pressed="true">Front image</button><button type="button" data-card="tilt" aria-pressed="false">Tilted image</button></div><div class="demo-output" aria-live="polite"><div id="card-label" class="sample-card"><span>DEMO CARD</span><b>Forest Fox</b><small>041 / 100 · Set identified</small></div><strong id="card-status" class="warn-text">Finish still uncertain</strong><span id="card-note">Card number matches. A tilted view may help distinguish the foil pattern.</span></div></div>
       </div>
     </article>
@@ -134,6 +135,7 @@
   </div>
 </section>
 <section id="experience" class="section shell">
+  <span id="resume" class="legacy-anchor" aria-hidden="true"></span>
   <div class="section-heading"><div><p class="eyebrow">My career</p><h2>Experience<span>.</span></h2></div><p>From legacy desktop software to cloud-native systems and mobile apps.</p></div>
   <div class="experience git-timeline">
     <div class="experience-row"><div class="date">2026 — PRESENT</div><div><h3>Senior Software Engineer - AI Platform</h3><p class="company">Enterprise AI platform engineering</p><p>Working on enterprise AI platform software, with a focus on backend services, cloud infrastructure, telemetry and observability. The role spans the engineering lifecycle, from design and implementation to testing and safe production delivery.</p></div><div class="role-tags"><span>TypeScript</span><span>Node.js</span><span>Azure</span><span>OpenTelemetry</span></div></div>
@@ -146,9 +148,23 @@
 </section>
 <section id="about" class="section shell about">
   <div><p class="eyebrow">A little about me</p><h2>How I work<span>.</span></h2><p class="lead">I like understanding how things fit together, then making them simpler, more secure and easier to maintain.</p><p>My experience spans backend services, infrastructure as code, mobile development and production support. I care about secure systems, good observability and software that is straightforward to test and maintain. I use AI to explore solutions and speed up development, while reviewing and validating the work myself.</p><div class="education"><span>Education</span><p>Postgraduate Diploma in Information Technology<br>Bachelor of Computing Systems</p><small>New Zealand</small></div></div>
-  <div class="skill-panel"><h3>What I work with</h3><div class="skill-row"><h4>Backend &amp; APIs</h4><p>TypeScript, Node.js, Rust, C#/.NET, REST, SQL</p></div><div class="skill-row"><h4>Cloud &amp; infrastructure</h4><p>Azure, AWS, GCP, Docker, GitHub Actions, infrastructure as code</p></div><div class="skill-row"><h4>Observability &amp; reliability</h4><p>OpenTelemetry, telemetry, event-driven systems, automated testing, production support</p></div><div class="skill-row"><h4>Web &amp; mobile</h4><p>React, Flutter/Dart, Xamarin, Appium</p></div><div class="skill-row"><h4>Developer tooling</h4><p>Python, PowerShell, AI-assisted engineering, independent review and validation</p></div></div>
+  <div class="skill-panel"><span id="expertise" class="legacy-anchor" aria-hidden="true"></span><h3>What I work with</h3><div class="skill-row"><h4>Backend, APIs &amp; data</h4><p>TypeScript, Node.js, Rust, C#/.NET, REST, GraphQL, Smithy, SQL Server, MySQL, Entity Framework</p></div><div class="skill-row"><h4>Cloud &amp; infrastructure</h4><p>Azure, AWS (Lambda, DynamoDB, S3, API Gateway, EventBridge, CDK), GCP Cloud Functions, Docker, GitHub Actions, infrastructure as code</p></div><div class="skill-row"><h4>Identity &amp; security</h4><p>Single sign-on, OAuth, JWT, AWS Cognito, secure multi-tenant systems</p></div><div class="skill-row"><h4>Observability &amp; reliability</h4><p>OpenTelemetry, telemetry, event-driven systems, automated testing, production support</p></div><div class="skill-row"><h4>Web &amp; mobile</h4><p>React, Flutter/Dart, Xamarin, Appium, Java-based mobile tests</p></div><div class="skill-row"><h4>Developer tooling</h4><p>Python, PowerShell, Jenkins, workflow automation, AI-assisted engineering, independent review and validation</p></div></div>
 </section>
-<section class="section shell quote-section"><p class="eyebrow">Kind words</p><blockquote>“Nicole takes her work seriously. While her offbeat humour lights up the office, she cares about writing quality code to solve difficult problems.”</blockquote><p class="muted">Senior Software Engineer · excerpt from a LinkedIn recommendation</p></section>
+<section id="testimonials" class="section shell reviews-section"><div class="section-heading"><div><p class="eyebrow">Kind words</p><h2>What people say<span>.</span></h2></div><p>Selected feedback from people I have worked with. Names are omitted for privacy.</p></div><div class="testimonial-carousel" role="region" aria-label="Testimonials carousel">
+  <div class="carousel-controls" id="review-controls" hidden>
+    <button type="button" id="review-prev" aria-controls="review-track" aria-disabled="true">Previous</button>
+    <span id="review-position" aria-live="polite" aria-atomic="true">1 of 6</span>
+    <button type="button" id="review-next" aria-controls="review-track" aria-disabled="false">Next</button>
+  </div>
+  <div class="review-grid review-track" id="review-track" tabindex="0" aria-label="Scroll to read all six testimonials">
+<article class="quote-card"><blockquote>“She has a really good technical knowledge and never disappointed, and did I already say that she is also very adaptable?”</blockquote><p>LinkedIn recommendation · excerpt</p></article>
+<article class="quote-card"><blockquote>“Nicole takes her work seriously. While her offbeat humour lights up the office, she cares about writing quality code to solve difficult problems.”</blockquote><p>LinkedIn recommendation · excerpt</p></article>
+<article class="quote-card"><blockquote>“Exceptional work, deep understanding of QA and proactive communication. Highly recommend!”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+<article class="quote-card"><blockquote>“Nicole was great to work with, there was clear communication and work was delivered on the expected deadline.”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+<article class="quote-card"><blockquote>“Your diligence and attention to detail truly made a difference.”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+<article class="quote-card"><blockquote>“She really knows her stuff, is polite, pays attention to detail and always responds on time.”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+  </div>
+</div></section>
 <section id="contact" class="contact shell"><div><p class="eyebrow">Say hello</p><h2>Let's connect<span>.</span></h2><p>Always happy to chat about software, open source and interesting engineering problems.</p></div><div class="contact-links"><a class="button primary" href="mailto:contact@nicolebenfell.com">Send an email</a><a class="button outline" href="https://www.linkedin.com/in/nicolebenfell/">LinkedIn</a><a class="button outline" href="https://github.com/iamvanillabear">GitHub</a></div></section>
 </main>
 <footer class="shell footer"><span>© Nicole Benfell</span><span>Built with care in New Zealand</span><button type="button" class="cat-secret" id="cat-secret" aria-label="Discover a hidden detail" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="32" height="32" shape-rendering="crispEdges"><path fill="currentColor" d="M4 3h3v3h6V3h3v3h1v9H3V6h1z"/><path fill="#181222" d="M6 9h2v2H6zm6 0h2v2h-2zm-3 3h2v1H9z"/><path fill="currentColor" d="M4 15h12v2H4z"/></svg></button><span id="cat-reveal" hidden>🐾 Cat approved. Probably.</span></footer>

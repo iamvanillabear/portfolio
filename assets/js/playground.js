@@ -113,6 +113,54 @@
     renderSpan();
   }));
   renderTrace();
+  const reviewTrack = $('review-track');
+  const reviewCards = Array.from(reviewTrack.children);
+  const reviewPrev = $('review-prev');
+  const reviewNext = $('review-next');
+  let reviewUpdateTimer;
+
+  function updateReviews() {
+    const trackRect = reviewTrack.getBoundingClientRect();
+    const visible = reviewCards.flatMap((card, index) => {
+      const rect = card.getBoundingClientRect();
+      return rect.left >= trackRect.left - 2 && rect.right <= trackRect.right + 2 ? [index + 1] : [];
+    });
+    if (visible.length) {
+      const first = visible[0], last = visible[visible.length - 1];
+      $('review-position').textContent = first === last
+        ? first + ' of ' + reviewCards.length
+        : first + '–' + last + ' of ' + reviewCards.length;
+    }
+    reviewPrev.setAttribute('aria-disabled', String(reviewTrack.scrollLeft <= 2));
+    reviewNext.setAttribute('aria-disabled', String(
+      reviewTrack.scrollLeft >= reviewTrack.scrollWidth - reviewTrack.clientWidth - 2
+    ));
+  }
+
+  function moveReview(direction) {
+    const button = direction < 0 ? reviewPrev : reviewNext;
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const step = reviewCards[1].offsetLeft - reviewCards[0].offsetLeft;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('motion-paused');
+    reviewTrack.scrollBy({ left: direction * step, behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  reviewPrev.addEventListener('click', () => moveReview(-1));
+  reviewNext.addEventListener('click', () => moveReview(1));
+  reviewTrack.addEventListener('scroll', () => {
+    clearTimeout(reviewUpdateTimer);
+    reviewUpdateTimer = setTimeout(updateReviews, 120);
+  }, { passive: true });
+  reviewTrack.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    moveReview(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  window.addEventListener('resize', updateReviews);
+  $('review-controls').hidden = false;
+  updateReviews();
+
   $('cat-secret').addEventListener('click', () => {
     const visible = $('cat-reveal').hidden;
     $('cat-reveal').hidden = !visible;

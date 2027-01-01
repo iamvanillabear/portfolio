@@ -8,7 +8,7 @@ It uses HTML, CSS and JavaScript without third-party runtime dependencies.
 From the repository root:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open http://localhost:8000. The site works without a build step.
@@ -41,4 +41,4 @@ versions of this repository remain in Git history.
 The previous version used the [DevFolio template by BootstrapMade](https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/)
 ([license](https://bootstrapmade.com/license/)). This redesign replaces the
 template and removes its unused vendor dependencies. The existing profile
-photograph and recommendation excerpt are retained from the previous portfolio.
+photograph and anonymised recommendation excerpts are retained from the previous portfolio.
