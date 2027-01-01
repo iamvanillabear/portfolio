@@ -1,0 +1,121 @@
+.membership-card {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:20px 24px;
+  background:linear-gradient(135deg,#262032,#1b1925);
+  border:1px solid #56446f;
+  border-radius:16px;
+  transition:border-color .25s,transform .25s
+}
+.membership-logo {
+  flex:0 0 126px;
+  display:grid;
+  place-items:center;
+  height:64px;
+  background:#16131e;
+  border-radius:10px
+}
+.membership-logo img {width:120px;max-width:100%;height:auto}
+.membership-detail {flex:1;min-width:0}
+.membership-detail h3 {font-size:21px;margin:6px 0;letter-spacing:-.035em}
+.membership-detail>p:not(.project-type) {color:var(--muted);font-size:14px}
+.membership-link {margin-top:0;flex-shrink:0}
+.credential-section {padding-top:44px}
+.credential-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px
+}
+.credential-heading .eyebrow {margin-bottom:9px}
+.credential-heading h2 {font-size:clamp(1.9rem,3.5vw,2.8rem)}
+.credential-heading p:not(.eyebrow) {color:var(--muted);font-size:14px;margin-top:7px}
+.credential-controls {display:flex;align-items:center;gap:9px;flex-shrink:0}
+.credential-controls[hidden] {display:none}
+#credential-position {color:var(--muted);font:600 12px ui-monospace,monospace;white-space:nowrap}
+.credential-controls button {
+  display:grid;
+  place-items:center;
+  background:#252132;
+  color:var(--text);
+  border:1px solid #675385;
+  border-radius:10px;
+  width:42px;
+  height:42px;
+  font-size:24px;
+  line-height:1;
+  cursor:pointer
+}
+.credential-controls button[aria-disabled="true"] {opacity:.38;cursor:default}
+.credential-controls button:focus-visible,.credential-track:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.credential-track {
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  gap:13px;
+  padding:7px 1px 14px;
+  scrollbar-color:#7f69a2 #252132;
+  scrollbar-width:thin
+}
+.credential-card {
+  flex:0 0 260px;
+  scroll-snap-align:start;
+  min-height:190px;
+  padding:16px;
+  border:1px solid #453b56;
+  border-radius:13px;
+  background:var(--panel);
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s,border-color .25s,background .25s
+}
+.credential-card-top {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
+.credential-card-top time {color:var(--muted);font-size:12px}
+.credential-icon {
+  display:grid;
+  place-items:center;
+  width:49px;
+  height:49px;
+  padding:9px;
+  border:1px solid #695491;
+  border-radius:12px;
+  color:#e0caff;
+  background:linear-gradient(140deg,#3b2a4d,#211a2c);
+  transition:transform .25s,box-shadow .25s
+}
+.credential-icon svg {width:100%;height:100%;display:block}
+.credential-icon-sql {color:#a3e8be;border-color:#456e60;background:linear-gradient(145deg,#254336,#162820)}
+.credential-icon-ai {color:#e6bdff;border-color:#794b9f;background:linear-gradient(145deg,#4e2f65,#251a35)}
+.credential-icon-pm {color:#b5d6ff;border-color:#5278a8;background:linear-gradient(145deg,#2c4666,#202b3a)}
+.credential-icon-js {color:#89e3ef;border-color:#3c7080;background:linear-gradient(145deg,#214a54,#192b35)}
+.credential-icon-dc {color:#f2ca91;border-color:#86663e;background:linear-gradient(145deg,#4b3621,#2c231a)}
+.credential-icon-csharp {color:#d6b8ff;border-color:#7859a9;background:linear-gradient(145deg,#453467,#2a203a)}
+.credential-card .project-type {font-size:11px;margin-bottom:6px}
+.credential-card h3 {font-size:17px;line-height:1.3;letter-spacing:-.025em}
+.credential-kind {font-size:13px;color:var(--muted);margin-top:6px;flex:1}
+.credential-card .text-link {margin-top:10px;font-size:14px}
+.membership-card:hover,.membership-card:focus-within {border-color:#9477c5;transform:translateY(-2px)}
+.credential-card:hover,.credential-card:focus-within {transform:translateY(-3px);border-color:#9477c5;background:#242031}
+.credential-card:hover .credential-icon,.credential-card:focus-within .credential-icon {transform:translateY(-2px) scale(1.06);box-shadow:0 5px 17px #9e7be12b}
+.recognition-reveal.has-entered {animation:credential-enter .4s ease}
+@keyframes credential-enter {from {opacity:.5;transform:translateY(8px)} to {opacity:1;transform:translateY(0)}}
+.motion-paused .recognition-reveal,.motion-paused .credential-icon {animation:none!important;transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce) {
+  .recognition-reveal,.credential-icon {animation:none!important;transition:none!important;transform:none!important}
+}
+@media(max-width:680px) {
+  .membership-card {display:grid;grid-template-columns:80px minmax(0,1fr);padding:16px;gap:13px}
+  .membership-logo {width:80px;flex-basis:80px;height:48px}
+  .membership-logo img {width:76px}
+  .membership-detail h3 {font-size:18px}
+  .membership-link {grid-column:2;justify-self:start}
+  .credential-heading {align-items:flex-start;gap:6px}
+  .credential-heading h2 {font-size:clamp(1.65rem,6vw,2.2rem)}
+  .credential-controls {gap:6px}
+  .credential-controls button {width:35px;height:36px}
+  #credential-position {font-size:11px}
+  .credential-card {flex-basis:min(255px,88%)}
+  .credential-section {padding-top:30px}
+}
