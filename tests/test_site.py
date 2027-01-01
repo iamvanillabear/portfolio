@@ -119,22 +119,29 @@ class PortfolioTests(unittest.TestCase):
 
     def test_verified_recognition_links(self):
         ids = {attrs["id"] for _, attrs in self.elements if "id" in attrs}
-        self.assertIn("recognition", ids)
-        links = {attrs.get("href") for tag, attrs in self.elements if tag == "a"}
-        self.assertIn("https://www.hackerrank.com/certificates/bbe26f2d277e", links)
-        self.assertIn("https://academy.claude.com/verify/7a02d2280d3ed0827a731a4ccd6f5325", links)
-        self.assertIn("https://github.com/iamvanillabear", links)
-        cards = [attrs for tag, attrs in self.elements if tag == "article" and
-                 "recognition-card" in attrs.get("class", "").split()]
-        self.assertEqual(len(cards), 3)
+        self.assertTrue({"recognition", "certifications", "credential-track",
+                         "credential-controls", "credential-position",
+                         "credential-prev", "credential-next"}.issubset(ids))
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        recognition = html.split('<section id="recognition"', 1)[1].split("</section>", 1)[0]
-        titles = ["Developer Program Member", "SQL (Intermediate)",
-                  "AI Fluency: Framework and foundations"]
-        self.assertEqual([recognition.index(title) for title in titles],
-                         sorted(recognition.index(title) for title in titles))
-        self.assertIn("Skills certification", recognition)
-        self.assertNotIn("VERIFIED SKILL", recognition)
+        membership = html.split('<section id="recognition"', 1)[1].split("</section>", 1)[0]
+        certificates = html.split('<section id="certifications"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("GitHub Developer Program Member", membership)
+        self.assertIn("https://github.com/iamvanillabear", membership)
+        self.assertNotIn("Pull Shark", membership)
+        self.assertIn("https://www.hackerrank.com/certificates/bbe26f2d277e", certificates)
+        self.assertIn("https://academy.claude.com/verify/7a02d2280d3ed0827a731a4ccd6f5325", certificates)
+        self.assertIn("Skills certification", certificates)
+        cards = [attrs for tag, attrs in self.elements if tag == "article" and
+                 "credential-card" in attrs.get("class", "").split()]
+        self.assertEqual(len(cards), 6)
+        dates = [attrs["datetime"] for tag, attrs in Document(certificates).elements
+                 if tag == "time"]
+        self.assertEqual(dates, ["2027-01", "2026-11", "2025-08", "2020-03", "2016-12", "2014-11"])
+        controls = {attrs.get("id"): attrs for tag, attrs in self.elements if tag == "button"}
+        for name in ("credential-prev", "credential-next"):
+            self.assertEqual(controls[name]["aria-controls"], "credential-track")
+            self.assertIn("aria-label", controls[name])
+        self.assertIn('assets/js/recognition-v1.js', html)
 
     def test_pages_domain(self):
         self.assertEqual((ROOT / "CNAME").read_text().strip(), "nicolebenfell.com")
