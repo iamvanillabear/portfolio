@@ -82,6 +82,30 @@ class PortfolioTests(unittest.TestCase):
             found = {attrs[attr] for tag, attrs in self.elements if tag == "button" and attr in attrs}
             self.assertEqual(found, expected)
 
+    def test_ai_workflow_project_page(self):
+        path = ROOT / "projects" / "ai-workflow" / "index.html"
+        elements = Document(path.read_text(encoding="utf-8")).elements
+        links = {attrs.get("href") for tag, attrs in self.elements if tag == "a"}
+        self.assertIn("projects/ai-workflow/", links)
+        ids = [attrs["id"] for _, attrs in elements if "id" in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for tag, attrs in elements:
+            self.assertFalse(any(k.startswith("on") for k in attrs))
+            self.assertNotIn("style", attrs)
+            self.assertNotIn(tag, {"script", "iframe", "form"})
+            if tag == "link" and attrs.get("rel") != "canonical":
+                url = urlsplit(attrs["href"])
+                self.assertFalse(url.scheme or url.netloc)
+                self.assertTrue((path.parent / url.path).is_file())
+        self.assertIn(("link", {"rel": "canonical", "href":
+            "https://nicolebenfell.com/projects/ai-workflow/"}), elements)
+        policies = [attrs["content"] for tag, attrs in elements
+                    if tag == "meta" and attrs.get("http-equiv", "").lower()
+                    == "content-security-policy"]
+        self.assertEqual(len(policies), 1)
+        self.assertIn("default-src 'none'", policies[0])
+        self.assertNotIn("'unsafe-inline'", policies[0])
+
     def test_pages_domain(self):
         self.assertEqual((ROOT / "CNAME").read_text().strip(), "nicolebenfell.com")
         self.assertTrue((ROOT / ".nojekyll").is_file())
