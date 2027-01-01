@@ -127,6 +127,13 @@ class PortfolioTests(unittest.TestCase):
         certificates = html.split('<section id="certifications"', 1)[1].split("</section>", 1)[0]
         self.assertIn("GitHub Developer Program Member", membership)
         self.assertIn("https://github.com/iamvanillabear", membership)
+        self.assertIn("Python Software Foundation", membership)
+        self.assertIn("Basic member supporting Python", membership)
+        self.assertIn("https://www.python.org/psf/membership/", membership)
+        memberships = [attrs for tag, attrs in Document(membership).elements
+                       if tag == "article" and "membership-card" in attrs.get("class", "").split()]
+        self.assertEqual(len(memberships), 2)
+        self.assertIn("assets/css/recognition-v4.css", html)
         self.assertNotIn("Pull Shark", membership)
         self.assertIn("https://www.hackerrank.com/certificates/bbe26f2d277e", certificates)
         self.assertIn("https://academy.claude.com/verify/7a02d2280d3ed0827a731a4ccd6f5325", certificates)
