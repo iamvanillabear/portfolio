@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="AI Workflow (aiw), a personal command-line tool for coordinating coding agents and integrating with GitHub. Currently in development.">
+<meta name="description" content="AI Workflow (aiw), a local developer tool for coordinating coding agents and working with the GitHub REST API. Currently in development.">
 <title>AI Workflow | Nicole Benfell</title>
 <link rel="canonical" href="https://nicolebenfell.com/projects/ai-workflow/">
 <meta name="theme-color" content="#14131b">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="project-v2.css">
 </head>
-<body>
+<body class="aiw-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="shell nav">
@@ -21,24 +22,49 @@
     <a class="button small" href="../../#work">All projects</a>
   </div>
 </header>
-<main id="main" class="shell project-page">
-  <p class="eyebrow">Personal project · In development</p>
-  <h1>AI Workflow<span>.</span></h1>
-  <p class="lead">A local command-line tool for coordinating coding agents, reviewing their work and making development workflows more consistent.</p>
-  <div class="chips"><span>Python</span><span>CLI tooling</span><span>Claude Code</span><span>Codex</span><span>GitHub REST API</span></div>
-  <article class="project project-page-detail">
-    <div class="project-detail">
-      <h2>What it does</h2>
-      <p>I built aiw to separate investigation, planning, implementation and review when working with coding agents. The goal is to make each step easier to validate, with repository trust checks, independent model runs and explicit approval before changes are made.</p>
-      <h2>GitHub integration</h2>
-      <p>The tool uses the GitHub REST API via the GitHub CLI to read repository and issue information and support reviewed, approved issue updates. I am developing and testing the integration locally against dedicated test repositories.</p>
-      <h2>Project status</h2>
-      <p>AI Workflow is a personal project in active development. It is not publicly released, and the source code is currently private. It is independent of GitHub and is not an official GitHub product.</p>
-      <h2>Support and enquiries</h2>
-      <p>For questions about the project or its GitHub integration, contact me at <a class="inline-project-link" href="mailto:contact@nicolebenfell.com">contact@nicolebenfell.com</a>.</p>
+<main id="main" class="shell aiw-main">
+  <section class="aiw-hero" aria-labelledby="project-title">
+    <div>
+      <p class="eyebrow">Personal project / Developer tooling</p>
+      <span class="aiw-status"><span aria-hidden="true"></span> In development</span>
+      <h1 id="project-title">AI Workflow<span>.</span></h1>
+      <p class="aiw-lead">A more deliberate way to work with coding agents and GitHub.</p>
+      <p class="aiw-copy">I built aiw to keep investigation, planning, implementation and review separate, while using evidence from the repository to decide what to do next.</p>
+      <div class="chips"><span>Python</span><span>CLI</span><span>Claude Code</span><span>Codex</span><span>GitHub REST API</span></div>
+      <div class="actions"><a class="button primary" href="#integration">Explore the integration</a><a class="button outline" href="mailto:contact@nicolebenfell.com">Contact me</a></div>
     </div>
-  </article>
-  <div class="actions"><a class="button outline" href="../../#work">Back to my projects</a><a class="button primary" href="mailto:contact@nicolebenfell.com">Contact me</a></div>
+    <div class="aiw-flow">
+      <div class="aiw-flow-head"><span>WORKFLOW OVERVIEW</span><span>LOCAL CLI</span></div>
+      <ol class="aiw-steps">
+        <li><span class="aiw-step-number">01</span><div><strong>Inspect repository</strong><small>Read repository and issue context</small></div></li>
+        <li><span class="aiw-step-number">02</span><div><strong>Plan and compare</strong><small>Independent agent reviews</small></div></li>
+        <li><span class="aiw-step-number">03</span><div><strong>Validate changes</strong><small>Run checks and inspect results</small></div></li>
+        <li><span class="aiw-step-number">04</span><div><strong>Review and approve</strong><small>Human approval for GitHub writes</small></div></li>
+      </ol>
+      <p class="aiw-flow-note">Illustration of the workflow, not a live session.</p>
+    </div>
+  </section>
+  <section id="integration" class="aiw-section" aria-labelledby="integration-title">
+    <div class="aiw-section-intro"><p class="eyebrow">Platform integration</p><h2 id="integration-title">Works with GitHub<span>.</span></h2><p class="aiw-copy">The local CLI uses the GitHub REST API through GitHub CLI for repository and issue operations. The integration is being developed and tested on dedicated test repositories.</p></div>
+    <div class="aiw-integration-grid">
+      <article class="aiw-panel aiw-github-panel">
+        <div class="aiw-github-brand"><img src="github-lockup-white.svg" width="448" height="127" alt="GitHub"></div>
+        <h3>Repository context</h3><p>Read repository metadata and issue information to support evidence-based investigation.</p>
+        <h3>Reviewed issue updates</h3><p>Prepare issue changes and request explicit approval before permitted updates are sent to GitHub.</p>
+        <a class="text-link" href="https://docs.github.com/en/rest">GitHub REST API documentation</a>
+      </article>
+      <article class="aiw-panel aiw-panel-accent">
+        <p class="eyebrow">Engineering focus</p><h3>Keep the developer in control.</h3>
+        <ul class="aiw-checks"><li>Repository trust checks before agent runs</li><li>Scoped GitHub access and explicit approval</li><li>Independent comparisons of agent outputs</li><li>Validation and regression tests</li></ul>
+        <p class="aiw-quiet">The tool is a personal, local project. Its source and test repositories are not publicly released.</p>
+      </article>
+    </div>
+  </section>
+  <section class="aiw-support aiw-panel" aria-labelledby="support-title">
+    <div><p class="eyebrow">Project support</p><h2 id="support-title">Questions or feedback?</h2><p>I'm developing AI Workflow in my own time. For questions about the tool or its GitHub integration, you can reach me by email.</p><a class="aiw-email" href="mailto:contact@nicolebenfell.com">contact@nicolebenfell.com</a></div>
+    <div class="actions"><a class="button primary" href="mailto:contact@nicolebenfell.com">Get in touch</a><a class="button outline" href="../../#work">All projects</a></div>
+  </section>
+  <p class="aiw-disclaimer">AI Workflow is an independent project, not affiliated with or endorsed by GitHub. The GitHub logo is used only to identify the integration.</p>
 </main>
 <footer class="shell footer"><span>© Nicole Benfell</span><span>Built with care in New Zealand</span></footer>
 </body>

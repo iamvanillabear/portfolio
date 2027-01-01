@@ -38,6 +38,10 @@ versions of this repository remain in Git history.
 
 ## Credits
 
+The AI Workflow project page uses the unmodified white GitHub logo from the
+[official brand toolkit](https://brand.github.com/foundations/logo) solely to
+identify its integration with GitHub.
+
 The previous version used the [DevFolio template by BootstrapMade](https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/)
 ([license](https://bootstrapmade.com/license/)). This redesign replaces the
 template and removes its unused vendor dependencies. The existing profile
