@@ -1,0 +1,54 @@
+.recognition-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px
+}
+.recognition-card {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  background:var(--panel);
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:14px
+}
+.recognition-top {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px 12px;
+  width:100%;
+  margin-bottom:12px;
+  color:var(--muted);
+  font-size:12px
+}
+.recognition-issuer {
+  color:var(--accent);
+  font:650 12px ui-monospace,monospace;
+  letter-spacing:.04em;
+  text-transform:uppercase
+}
+.recognition-card h3 {
+  font-size:clamp(1.1rem,1.9vw,1.35rem);
+  line-height:1.3;
+  letter-spacing:-.02em;
+  margin-bottom:5px
+}
+.recognition-card p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:12px;
+  flex:1
+}
+.recognition-card .text-link {
+  margin-top:0;
+  font-size:14px
+}
+@media(max-width:900px) {
+  .recognition-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px) {
+  .recognition-grid {grid-template-columns:1fr;gap:10px}
+  .recognition-card {padding:16px 18px}
+}
