@@ -117,6 +117,17 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("default-src 'none'", policies[0])
         self.assertNotIn("'unsafe-inline'", policies[0])
 
+    def test_verified_recognition_links(self):
+        ids = {attrs["id"] for _, attrs in self.elements if "id" in attrs}
+        self.assertIn("recognition", ids)
+        links = {attrs.get("href") for tag, attrs in self.elements if tag == "a"}
+        self.assertIn("https://www.hackerrank.com/certificates/bbe26f2d277e", links)
+        self.assertIn("https://academy.claude.com/verify/7a02d2280d3ed0827a731a4ccd6f5325", links)
+        self.assertIn("https://github.com/iamvanillabear", links)
+        cards = [attrs for tag, attrs in self.elements if tag == "article" and
+                 "recognition-card" in attrs.get("class", "").split()]
+        self.assertEqual(len(cards), 3)
+
     def test_pages_domain(self):
         self.assertEqual((ROOT / "CNAME").read_text().strip(), "nicolebenfell.com")
         self.assertTrue((ROOT / ".nojekyll").is_file())
