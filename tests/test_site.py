@@ -99,6 +99,17 @@ class PortfolioTests(unittest.TestCase):
                 self.assertTrue((path.parent / url.path).is_file())
         self.assertIn(("link", {"rel": "canonical", "href":
             "https://nicolebenfell.com/projects/ai-workflow/"}), elements)
+        project_styles = [attrs["href"] for tag, attrs in elements
+                          if tag == "link" and attrs.get("rel") == "stylesheet"]
+        self.assertIn("project-v2.css", project_styles)
+        for tag, attrs in elements:
+            if tag == "img":
+                url = urlsplit(attrs["src"])
+                self.assertFalse(url.scheme or url.netloc)
+                self.assertTrue((path.parent / url.path).is_file())
+                self.assertIn("alt", attrs)
+        self.assertIn("integration", ids)
+        self.assertIn(("a", {"class": "button primary", "href": "#integration"}), elements)
         policies = [attrs["content"] for tag, attrs in elements
                     if tag == "meta" and attrs.get("http-equiv", "").lower()
                     == "content-security-policy"]
