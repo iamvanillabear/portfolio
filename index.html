@@ -1,395 +1,174 @@
-<!DOCTYPE html>
-<html lang="en">
-   <head>
-      <meta charset="utf-8">
-      <meta content="width=device-width, initial-scale=1.0" name="viewport">
-      <title>Nicole Benfell - Senior Software Developer</title>
-      <meta name="description" content="Senior Software Developer portfolio of Nicole Benfell – Backend Engineering (Rust, C#/.NET), AWS Serverless, Flutter. Based in Christchurch, NZ.">
-      <meta name="keywords" content="Nicole Benfell, Software Developer, Backend Engineer, Rust Developer, C# Developer, AWS Serverless, Flutter Developer, Cloud, Christchurch, Portfolio">
-      <!-- Favicons -->
-      <link href="assets/img/favicon.ico" rel="icon">
-      <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-      <!-- Fonts -->
-      <link href="https://fonts.googleapis.com" rel="preconnect">
-      <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-      <!-- Vendor CSS Files -->
-      <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-      <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-      <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-      <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-      <!-- Main CSS File -->
-      <link href="assets/css/main.css" rel="stylesheet">
-      <!-- =======================================================
-         * Template Name: DevFolio
-         * Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
-         * Updated: Aug 07 2024 with Bootstrap v5.3.3
-         * Author: BootstrapMade.com
-         * License: https://bootstrapmade.com/license/
-         ======================================================== -->
-   </head>
-   <body class="index-page">
-      <header id="header" class="header d-flex align-items-center sticky-top">
-         <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-            <a href="index.html" class="logo d-flex align-items-center">
-               <img src="assets/img/logo.png" alt="">
-               <h1 class="sitename">Nicole Benfell</h1>
-            </a>
-            <nav id="navmenu" class="navmenu">
-               <ul>
-                  <li><a href="#summary" class="active">Home<br></a></li>
-                  <li><a href="#about">About</a></li>
-                  <li><a href="#resume">Resume</a></li>
-                  <li><a href="#expertise">Expertise</a></li>
-                  <li><a href="#testimonials">Testimonials</a></li>
-               </ul>
-               <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-            </nav>
-         </div>
-      </header>
-      <main class="main">
-         <!-- Hero Section -->
-         <section id="summary" class="summary section dark-background">
-            <img src="assets/img/background-img.jpg" alt="" data-aos="fade-in">
-            <div class="container d-flex flex-column align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-delay="100">
-               <h2>I am Nicole Benfell</h2>
-               <p><span class="typed" data-typed-items="Senior Backend Engineer, Cloud & Serverless Developer, Mobile App Developer, Automation Builder"></span></p>
-            </div>
-         </section>
-         <!-- /Hero Section -->
-         <!-- About Section -->
-         <section id="about" class="about section">
-            <div class="container" data-aos="fade-up" data-aos-delay="100">
-               <div class="row gy-4">
-                  <div class="col-md-6">
-                     <div class="row justify-content-between gy-4">
-                        <div class="col-lg-5">
-                           <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
-                        </div>
-                        <div class="col-lg-7 about-info">
-                           <p><strong>Name: </strong> <span>Nicole</span></p>
-                           <p><strong>Profile: </strong> <span>Senior Software Developer</span></p>
-                           <p><strong>Email: </strong> <span>contact@nicolebenfell.com</span></p>
-                        </div>
-                     </div>
-                     <div class="skills-content skills-animation">
-                        <h5>Skills</h5>
-                        <div class="progress">
-                           <span class="skill"><span>Backend Development (Rust / C# / .NET)</span> <i class="val">Expert</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>Cloud & Serverless (AWS, GCP)</span> <i class="val">Advanced</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>Mobile Development (Flutter / Dart)</span> <i class="val">Advanced</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>Database Design & SQL (MSSQL / MySQL)</span> <i class="val">Advanced</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>DevOps & CI/CD (GitHub Actions, Docker)</span> <i class="val">Advanced</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>Automation Scripting (Python / PowerShell)</span> <i class="val">Proficient</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>Automated Testing (Appium / Java, Flutter / Bloc)</span> <i class="val">Proficient</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                        <div class="progress">
-                           <span class="skill"><span>Frontend Development (TypeScript / React)</span> <i class="val">Proficient</i></span>
-                           <div class="progress-bar-wrap">
-                              <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="col-md-6">
-                     <div class="about-me">
-					  <h4>About me</h4>
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Nicole Benfell, senior software engineer in Christchurch, New Zealand. AI platform engineering, backend systems, cloud infrastructure and developer tooling.">
+<title>Nicole Benfell | Software Engineer</title>
+<link rel="canonical" href="https://nicolebenfell.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nicole Benfell | Software Engineer">
+<meta property="og:description" content="AI platform engineering, backend systems, cloud infrastructure and personal projects.">
+<meta property="og:url" content="https://nicolebenfell.com/">
+<meta name="theme-color" content="#14131b">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/playground.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="shell nav">
+    <a class="brand" href="#home" aria-label="Nicole Benfell home"><span class="monogram">nb<span>.</span></span><span class="brand-text">Nicole Benfell</span></a>
+    <nav aria-label="Main navigation" id="menu"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="nav-actions"><button class="motion-toggle" type="button" aria-pressed="false" title="Pause motion">Pause motion</button><a class="button small" href="https://github.com/iamvanillabear">GitHub</a></div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section id="home" class="hero shell">
+  <span id="summary" class="legacy-anchor hero-anchor" aria-hidden="true"></span>
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="pin"></span> Christchurch, New Zealand</p>
+    <h1>Hi, I'm <span>Nicole.</span><br> I build software<br class="desktop-break"> that solves real problems.</h1>
+    <p class="typing-line"><span aria-hidden="true" class="terminal-prompt">~/Nicole $</span> <span id="typed-specialty" aria-hidden="true">Backend engineering</span><span class="type-caret" aria-hidden="true"></span><span class="sr-only">AI platform engineering, backend engineering, observability, cloud development and developer tooling.</span></p>
+    <p class="lead">Senior software engineer working on AI platforms, with 10+ years of experience across backend engineering, cloud, web and mobile applications.</p>
+    <p class="hero-sub">I enjoy building reliable systems, untangling complex problems and making life easier for the people who use the software.</p>
+    <div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button outline" href="#experience">View experience</a></div>
+    <div class="techline"><span>TypeScript</span><span>Node.js</span><span>Azure</span><span>OpenTelemetry</span><span>Rust</span><span>C# / .NET</span><span>AWS</span></div>
+  </div>
+  <div class="hero-visual signal-hero" aria-hidden="true">
+    <div class="signal-grid"></div>
+    <svg class="signal-lines" viewBox="0 0 440 440" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <g class="signal-wires" fill="none"><path d="M85 72 L85 134 L220 220 L356 114 L356 60"/><path d="M34 230 L108 230 L220 220 L337 275 L410 275"/><path d="M85 372 L85 314 L220 220 L354 354 L354 412"/></g>
+      <g class="signal-pulses" fill="none"><path d="M85 72 L85 134 L220 220 L356 114 L356 60"/><path d="M34 230 L108 230 L220 220 L337 275 L410 275"/><path d="M85 372 L85 314 L220 220 L354 354 L354 412"/></g>
+      <g fill="#cbb4ff"><circle cx="85" cy="72" r="4"/><circle cx="356" cy="60" r="4"/><circle cx="34" cy="230" r="4"/><circle cx="410" cy="275" r="4"/><circle cx="85" cy="372" r="4"/><circle cx="354" cy="412" r="4"/></g>
+    </svg>
+    <div class="signal-tag node-one">TypeScript</div><div class="signal-tag node-two">Azure</div><div class="signal-tag node-three">Rust</div><div class="signal-tag node-four">Telemetry</div><div class="signal-tag node-five">.NET</div><div class="signal-tag node-six">CI/CD</div>
+    <div class="portrait-card"><img src="assets/img/profile-img.jpg" alt="" width="360" height="360" decoding="async"><div class="portrait-fallback">NB<span>.</span></div>
+      <div class="portrait-caption"><span>10+ years in software</span><span class="tag">NZ</span></div>
+    </div>
+    <div class="code-chip"><span class="code-label">SYSTEM NOTES</span><br><span>Build · Observe · Improve</span></div>
 
-					  <p class="mb-3">
-						I’m a Senior Backend Engineer with 10+ years’ experience across backend, cloud, and mobile development.
-						I work across <b>Rust</b> and <b>C#/.NET</b>, with SQL databases (<b>MSSQL</b>/MySQL) and Entity Framework, building event-driven,
-						serverless systems on <b>AWS</b> (Lambda, DynamoDB, EventBridge, CDK) and <b>GCP</b> (Cloud Functions), alongside a strong background
-						in <b>Flutter/Dart</b> mobile development.
-					  </p>
-
-					  <p class="mb-3">
-						I’ve worked on projects ranging from enterprise APIs to mobile apps and cloud-native services, always focusing on writing clean, maintainable code that can scale.
-					  </p>
-
-					  <p class="mb-3">
-						I focus on solving problems that make life easier for both users and teams. This includes:
-					  </p>
-
-					  <ul class="mb-3">
-						<li>Building event-driven, serverless backends with <b>AWS Lambda</b>, <b>DynamoDB</b>, and <b>EventBridge</b></li>
-						<li>Designing APIs with <b>Smithy</b> and provisioning infrastructure as code with <b>AWS CDK</b></li>
-						<li>Developing backend services and third-party API integrations in <b>C#/.NET</b></li>
-						<li>Working with relational databases (<b>MSSQL</b>/MySQL) and Entity Framework for data-driven applications</li>
-						<li>Maintaining <b>Flutter/Dart</b> mobile apps and automated test suites with <b>Appium</b></li>
-						<li>Automating workflows on <b>GCP Cloud Functions</b> with <b>Python</b> and <b>PowerShell</b> scripting</li>
-						<li>Contributing to frontend features with <b>TypeScript</b> and <b>React</b></li>
-						<li>Troubleshooting and supporting live production systems across <b>Windows</b> and <b>Linux</b> servers</li>
-					  </ul>
-
-					  <p>
-						I also use AI-assisted development tools like <b>Claude Code</b> to speed up delivery, increase test coverage, and improve code quality.
-						Whether it’s designing cloud architecture, shipping mobile features, or automating away repetitive work, I enjoy building
-						software that makes a real difference.
-					  </p>
-					</div>
-                  </div>
-               </div>
-            </div>
-         </section>
-         <!-- /About Section -->
-         <!-- Resume Section -->
-         <section id="resume" class="resume section">
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-               <h2>Resume</h2>
-            </div>
-            <!-- End Section Title -->
-            <div class="container">
-               <div class="row">
-                  <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-                     <h3 class="resume-title">Sumary</h3>
-                     <div class="resume-item pb-0">
-                        <h4>Nicole Benfell</h4>
-                        <p><em>Senior Backend Engineer with 10+ years' experience across backend, cloud and mobile development, working across Rust and C#/.NET on AWS serverless architecture, with a strong background in Flutter/Dart.</em></p>
-                        <ul>
-                           <li>Christchurch, New Zealand</li>
-                           <li>contact@nicolebenfell.com</li>
-                        </ul>
-                     </div>
-                     <!-- End Resume Item -->
-                     <h3 class="resume-title">Education</h3>
-                     <div class="resume-item">
-                        <h4>Postgraduate Diploma in Information Technology</h4>
-                        <h5>2016 - 2018 (Part Time)</h5>
-                        <p><em>Eastern Institute of Technology, Napier, New Zealand</em></p>
-                     </div>
-                     <!-- End Resume Item -->
-                     <div class="resume-item">
-                        <h4>Bachelor of Computing Systems</h4>
-                        <h5>2012 - 2015</h5>
-                        <p><em>Eastern Institute of Technology, Napier, New Zealand</em></p>
-                        <p>Extracurriculars: Student Ambassador at Careers Expo</p>
-                     </div>
-                     <!-- End Resume Item -->
-                  </div>
-                  <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                     <h3 class="resume-title">Professional Experience</h3>
-                     <div class="resume-item">
-                        <h4>Software Development Engineer</h4>
-                        <h5>Feb 2026 - Present</h5>
-                        <p><em><b>Corro</b> - New Zealand · Remote </em></p>
-                        <ul>
-                           <li>Develop backend services in Rust within an AWS serverless, event-driven architecture using Lambda, DynamoDB, S3, API Gateway, Cognito and EventBridge</li>
-                           <li>Contribute to cloud architecture, API design with Smithy, and Infrastructure as Code using AWS CDK, alongside some TypeScript/React frontend work</li>
-                           <li>Use GitHub Actions and Docker for CI/CD, with Jira for agile delivery and ticket management</li>
-                           <li>Use Claude Code and generative AI to accelerate development workflows, increase test coverage and improve code quality</li>
-                        </ul>
-                     </div>
-                     <!-- End Resume Item -->
-                     <div class="resume-item">
-                        <h4>Senior Software Developer</h4>
-                        <h5>Aug 2022 - Feb 2026</h5>
-                        <p><em><b>Clever First Aid</b> - Christchurch, New Zealand </em></p>
-                        <ul>
-                           <li>Developed scalable backend services in C#/.NET, including integrations with third-party services and APIs</li>
-                           <li>Built and maintained Flutter app features (Dart/Bloc) for a reliable, cross-platform user experience</li>
-                           <li>Automated operational tasks using PowerShell, Python and GCP Cloud Functions, reducing manual workload</li>
-                           <li>Maintained automated test suites (C#, Appium/Java, Flutter/Bloc) and provided production support across Windows and Linux servers</li>
-                        </ul>
-                     </div>
-                     <!-- End Resume Item -->
-                     <div class="resume-item">
-                        <h4>Software Developer <small>(progressed from Junior Software Developer)</small></h4>
-                        <h5>Feb 2015 - Aug 2022</h5>
-                        <p><em><b>ABC Software</b> - Napier, New Zealand </em></p>
-                        <ul>
-                           <li>Designed and delivered software across multiple platforms over 7+ years, including legacy VB.NET desktop applications, C#/.NET Core web applications, and a mobile scanner app built with Xamarin</li>
-                           <li>Started as a Junior Developer via a Bachelor of Computing Systems internship, contributing to the conversion of a legacy desktop application into a modern C#/.NET web application, before progressing to Software Developer</li>
-                           <li>Provided timely, effective support to clients and the ABC Software team, consistently delivering on time and within budget</li>
-                        </ul>
-                     </div>
-                     <!-- End Resume Item -->
-                     <div class="resume-item">
-                        <h4>Software Developer</h4>
-                        <h5>Dec 2014 - Feb 2015</h5>
-                        <p><em><b>Hilltop Software</b> - Napier, New Zealand </em></p>
-                        <ul>
-                           <li>Contributed to C++/MFC environmental data analysis applications used by NZ regional councils and utility companies, including a sensor data import module and a PHP bulletin board migration</li>
-                        </ul>
-                     </div>
-                     <!-- End Resume Item -->
-                  </div>
-               </div>
-            </div>
-         </section>
-         <!-- /Resume Section -->
-         <!-- Services Section -->
-         <section id="expertise" class="services section">
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-               <h2>Expertise</h2>
-               <p>A clear overview of my technical strengths and focus areas</p>
-            </div>
-            <!-- End Section Title -->
-            <div class="container">
-               <div class="row gy-5">
-                  <!-- increased spacing with gy-5 -->
-                  <!-- Software Development -->
-                  <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                     <div class="service-item position-relative">
-                        <div class="icon"><i class="bi bi-code-slash"></i></div>
-                        <h3>Software Development</h3>
-                        <p>
-                           Backend development in <b>Rust</b> and <b>C#/.NET</b>, building event-driven, serverless systems on AWS.
-                           Experienced in cross-platform mobile apps using <b>Flutter/Dart</b> and <b>Xamarin</b>.
-                           Skilled in frontend development with <b>TypeScript</b> and <b>React</b>.
-                        </p>
-                     </div>
-                  </div>
-                  <!-- APIs & Integrations -->
-                  <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                     <div class="service-item position-relative">
-                        <div class="icon"><i class="bi bi-link-45deg"></i></div>
-                        <h3>APIs & Integrations</h3>
-                        <p>
-                           Proficient in designing and supporting <b>RESTful</b> and <b>GraphQL APIs</b>, including API design with <b>Smithy</b>.
-                           Secure authentication using <b>AWS Cognito</b>, <b>JWT</b>, and <b>OAuth</b>.
-                           Experience writing and maintaining integrations with external systems across logistics, finance, and compliance.
-                        </p>
-                     </div>
-                  </div>
-                  <!-- DevOps & Infrastructure -->
-                  <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                     <div class="service-item position-relative">
-                        <div class="icon"><i class="bi bi-hdd-network"></i></div>
-                        <h3>DevOps & Infrastructure</h3>
-                        <p>
-                           Serverless AWS architecture with <b>Lambda</b>, <b>DynamoDB</b>, <b>S3</b>, <b>API Gateway</b>, and <b>EventBridge</b>.
-                           Infrastructure as Code with <b>AWS CDK</b>, CI/CD pipelines with <b>GitHub Actions</b> and <b>Docker</b>.
-                           Also experienced with <b>Jenkins</b> and <b>GCP Cloud Functions</b>.
-                           Hands-on maintenance across <b>Windows</b>, <b>Linux</b>, and <b>macOS</b>.
-                        </p>
-                     </div>
-                  </div>
-                  <!-- Testing & Quality -->
-                  <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="400">
-                     <div class="service-item position-relative">
-                        <div class="icon"><i class="bi bi-bug"></i></div>
-                        <h3>Testing & Quality</h3>
-                        <p>
-                           Automated mobile testing with <b>Appium (Java)</b>.
-                           Unit testing in <b>C#</b>, <b>Rust</b>, and <b>Flutter/Bloc</b>.
-                           Integration and regression testing across projects, with a strong focus on reliability.
-                        </p>
-                     </div>
-                  </div>
-                  <!-- Automation & Tools -->
-                  <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="500">
-                     <div class="service-item position-relative">
-                        <div class="icon"><i class="bi bi-gear"></i></div>
-                        <h3>Automation & Tools</h3>
-                        <p>
-                           Workflow automation through <b>Python</b> and <b>PowerShell scripts</b>, plus <b>Power Automate</b> workflows and CRON/command-triggered jobs.
-                           Streamlined engineering processes, reporting tasks, and local developer tooling.
-                           Strong focus on eliminating repetitive manual work and improving efficiency.
-                        </p>
-                     </div>
-                  </div>
-                  <!-- AI-Assisted Development -->
-                  <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="600">
-                     <div class="service-item position-relative">
-                        <div class="icon"><i class="bi bi-robot"></i></div>
-                        <h3>AI-Assisted Development</h3>
-                        <p>
-                           Use <b>Claude Code</b> and generative AI workflows to accelerate development, increase test coverage, and improve code quality.
-                           Comfortable integrating AI-assisted tooling into everyday development alongside strong software engineering fundamentals.
-                        </p>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </section>
-         <!-- /Services Section -->
-         <!-- Testimonials Section -->
-         <section id="testimonials" class="testimonials section accent-background">
-            <img src="assets/img/testimonials-bg.jpg" class="testimonials-bg" alt="">
-            <div class="container" data-aos="fade-up" data-aos-delay="100">
-               <div class="swiper init-swiper">
-                  <script type="application/json" class="swiper-config">
-                     {
-                       "loop": true,
-                       "speed": 600,
-                       "autoplay": { "delay": 5000 },
-                       "slidesPerView": "auto",
-                       "pagination": { "el": ".swiper-pagination", "type": "bullets", "clickable": true }
-                     }
-                  </script>
-                  <div class="swiper-wrapper" id="testimonials-wrapper">
-                     <!-- Testimonials will be loaded here dynamically -->
-                  </div>
-                  <div class="swiper-pagination"></div>
-               </div>
-            </div>
-         </section>
-      </main>
-      <footer id="footer" class="footer accent-background">
-         <div class="container">
-            <div class="copyright text-center ">
-               <p>© <span>Copyright</span> <strong class="px-1 sitename">Nicole Benfell</strong> <span>All Rights Reserved</span></p>
-            </div>
-            <div class="social-links d-flex justify-content-center">
-               <a href="mailto:contact@nicolebenfell.com"><i class="bi bi-envelope"></i></a>
-               <a href="https://www.linkedin.com/in/nicolebenfell/" target="_blank"><i class="bi bi-linkedin"></i></a>
-            </div>
-            <div class="credits">
-               <!-- All the links in the footer should remain intact. -->
-               <!-- You can delete the links only if you've purchased the pro version. -->
-               <!-- Licensing information: https://bootstrapmade.com/license/ -->
-               <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-               Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-            </div>
-         </div>
-      </footer>
-      <!-- Scroll Top -->
-      <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-      <!-- Preloader -->
-      <div id="preloader"></div>
-      <!-- Vendor JS Files -->
-      <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-      <script src="assets/vendor/aos/aos.js"></script>
-      <script src="assets/vendor/typed.js/typed.umd.js"></script>
-      <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-      <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-      <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-      <!-- Main JS File -->
-      <script src="assets/js/main.js"></script>
-   </body>
+  </div>
+</section>
+<section class="stats shell" aria-label="Experience at a glance">
+  <div><strong>10+</strong><span>Years of experience</span></div>
+  <div><strong>Backend</strong><span>Engineering focus</span></div>
+  <div><strong>Cloud</strong><span>Infrastructure &amp; automation</span></div>
+  <div><strong>Open source</strong><span>Learning by contributing</span></div>
+</section>
+<section id="work" class="section shell">
+  <div class="section-heading"><div><p class="eyebrow">Personal projects</p><h2>What I'm building<span>.</span></h2></div><p>Side projects where I explore new technologies, build things I would use myself and test ideas in practice. Try the interactive concepts below.</p></div>
+  <div class="project-grid detailed-projects">
+    <article class="project secondary">
+      <div class="project-art kai" aria-hidden="true"><div class="phone"><div class="phone-top"></div><div class="scan-box"><i></i><i></i><i></i><i></i><div class="barcode"></div><span>Scan ingredients</span></div><div class="phone-bottom">KaiSafe</div></div><div class="art-caption">App concept illustration</div></div>
+      <div class="project-detail"><p class="project-type">MOBILE APP · IN DEVELOPMENT</p><h3>KaiSafe</h3>
+        <p>A mobile app designed to help people with dietary restrictions make better-informed grocery choices. The idea is to scan a barcode or ingredient label and surface the available ingredient and allergen information.</p>
+        <h4>Engineering focus</h4>
+        <ul class="project-points">
+          <li>Barcode matching and product identity validation before analysis.</li>
+          <li>On-device OCR experiments on iOS and Android, including tests for difficult label images.</li>
+          <li>Clear uncertainty and evidence displays rather than promising a food is safe.</li>
+        </ul>
+        <div class="chips"><span>Flutter</span><span>Dart</span><span>OCR</span><span>Open Food Facts</span></div>
+        <div class="mini-demo" id="kai-demo"><div class="demo-heading"><strong>Try a sample scan</strong><span>SIMULATED</span></div><div class="demo-buttons" role="group" aria-label="Sample ingredient labels"><button type="button" data-kai="clear" aria-pressed="true">Readable label</button><button type="button" data-kai="blur" aria-pressed="false">Blurred label</button></div><div class="demo-output" aria-live="polite"><code id="kai-label">Ingredients: rice, barley, salt</code><strong id="kai-status" class="warn-text">Barley detected</strong><span id="kai-note">Review the ingredient evidence. The demo does not assess whether food is safe.</span></div></div>
+      </div>
+    </article>
+    <article class="project secondary">
+      <div class="project-art cards" aria-hidden="true"><div class="card-illustration"><div class="card-line"></div><div class="card-art"><div class="card-circle">TCG</div></div><div class="card-line long"></div><div class="card-line"></div></div><div class="recognition"><span>Card identification</span><strong>Identify the print</strong><div class="scan-progress"></div><span>Set · variant · finish</span></div><div class="art-caption">App concept illustration</div></div>
+      <div class="project-detail"><p class="project-type">COMPUTER VISION · IN DEVELOPMENT</p><h3>Trading card scanner</h3>
+        <p>A mobile app for collectors to search an offline card catalogue and confirm the exact printing. Camera recognition and dated market-price references are planned; the current version does not use a camera or show real prices.</p>
+        <h4>Engineering focus</h4>
+        <ul class="project-points">
+          <li>Implemented offline catalogue search and set/number matching, with confirmation of the printing.</li>
+          <li>Planned camera and OCR recognition, with manual confirmation when print or foil details are uncertain.</li>
+          <li>Planned price references with source, date and currency, rather than unsupported valuations.</li>
+        </ul>
+        <div class="chips"><span>Flutter</span><span>Dart</span><span>Offline catalogue</span><span>TCGdex</span></div>
+        <div class="mini-demo" id="card-demo"><div class="demo-heading"><strong>Identify a printing</strong><span>SIMULATED</span></div><div class="demo-buttons" role="group" aria-label="Sample card capture"><button type="button" data-card="front" aria-pressed="true">Front image</button><button type="button" data-card="tilt" aria-pressed="false">Tilted image</button></div><div class="demo-output" aria-live="polite"><div id="card-label" class="sample-card"><span>DEMO CARD</span><b>Forest Fox</b><small>041 / 100 · Set identified</small></div><strong id="card-status" class="warn-text">Finish still uncertain</strong><span id="card-note">Card number matches. A tilted view may help distinguish the foil pattern.</span></div></div>
+      </div>
+    </article>
+  </div>
+  <article class="featured project workflow-project">
+    <div class="project-detail">
+      <p class="project-type">DEVELOPER TOOLING · IN DEVELOPMENT</p>
+      <h3>AI engineering workflow</h3>
+      <p>A local command-line workflow for using multiple coding agents in a more deliberate way. It helps me separate investigation, planning, implementation and review instead of trusting the first answer a model produces.</p>
+      <h4>Engineering focus</h4>
+      <ul class="project-points">
+        <li>Explicit repository trust and sandboxing before agent runs.</li>
+        <li>Separate Claude and Codex runs, with structured output comparison.</li>
+        <li>Evidence-based review, error handling and regression tests for the workflow itself.</li>
+      </ul>
+      <div class="chips"><span>Python</span><span>CLI tooling</span><span>Claude Code</span><span>Codex</span><span>Security</span></div>
+    </div>
+    <div class="terminal workflow-demo"><div class="terminal-bar"><i></i><i></i><i></i><span>local engineering workflow · demo</span></div><div class="terminal-inner"><ol class="workflow-steps" id="workflow-steps"><li class="active">Inspect repository and establish trust</li><li>Plan the change independently</li><li>Compare evidence and trade-offs</li><li>Implement and run tests</li><li>Human review before commit</li></ol><div class="workflow-result" aria-live="polite" id="workflow-result">Step 1 of 5 · Check repository instructions and constraints first.</div><div class="demo-buttons"><button type="button" id="workflow-next">Next step</button><button type="button" id="workflow-reset">Reset</button></div><div class="terminal-footer">ILLUSTRATIVE · NO AGENTS OR COMMANDS ARE RUN</div></div></div>
+  </article>
+</section>
+<section id="contributions" class="section shell">
+  <div class="section-heading"><div><p class="eyebrow">Open source</p><h2>Contributed to<span>.</span></h2></div><p>Changes accepted into open-source projects.</p></div>
+  <article class="contribution">
+    <div class="contribution-icon" aria-hidden="true">&lt;/&gt;</div>
+    <div class="contribution-detail"><p class="project-type"><span class="status-dot"></span> MERGED · DECEMBER 2026</p><h3>.NET Windows Forms</h3><p>Fixed a focus-handling bug in the WebBrowser control within nested containers, with regression tests for the affected behaviour.</p><div class="chips"><span>C#</span><span>.NET</span><span>WinForms</span></div></div>
+    <a class="button outline" href="https://github.com/dotnet/winforms/pull/16350">View PR #16350</a>
+  </article>
+</section>
+<section id="lab" class="section shell lab-section">
+  <div class="section-heading"><div><p class="eyebrow">Engineering lab</p><h2>Follow the signal<span>.</span></h2></div><p>Observability helps turn a vague report of “something is broken” into a useful picture of what happened. Explore a small simulated distributed trace.</p></div>
+  <div class="trace-lab">
+    <div class="trace-header"><div><span class="trace-small">TRACE EXPLORER / DEMO</span><h3>Where did the request go?</h3></div><span class="trace-badge">Synthetic data only</span></div>
+    <div class="trace-controls" role="group" aria-label="Request scenario"><button data-scenario="healthy" aria-pressed="true" type="button">Healthy request</button><button data-scenario="slow" aria-pressed="false" type="button">Slow dependency</button><button data-scenario="error" aria-pressed="false" type="button">Failed request</button></div>
+    <div class="trace-summary" aria-live="polite"><div><span>REQUEST</span><strong id="trace-status">200 OK</strong></div><div><span>TOTAL DURATION</span><strong id="trace-duration">184 ms</strong></div><div><span>WHAT TO INVESTIGATE</span><strong id="trace-focus">No fault detected</strong></div></div>
+    <div class="trace-legend"><span>SELECT A SPAN TO INSPECT</span><span id="trace-scale">0 – 184 ms</span></div>
+    <div id="trace-spans" class="trace-spans" role="group" aria-label="Simulated request spans">
+      <button class="span-row selected" data-span="0" type="button" aria-pressed="true"><span>API gateway <small>184 ms</small></span><span class="span-track"><span class="span-bar"></span></span></button>
+      <button class="span-row" data-span="1" type="button" aria-pressed="false"><span>Application <small>146 ms</small></span><span class="span-track"><span class="span-bar"></span></span></button>
+      <button class="span-row" data-span="2" type="button" aria-pressed="false"><span>Database <small>52 ms</small></span><span class="span-track"><span class="span-bar"></span></span></button>
+      <button class="span-row" data-span="3" type="button" aria-pressed="false"><span>Response <small>18 ms</small></span><span class="span-track"><span class="span-bar"></span></span></button>
+    </div>
+    <div class="trace-inspector" aria-live="polite"><div><span class="trace-small">SPAN INSPECTOR</span><h4 id="span-title">API gateway</h4><p id="span-explanation">The request completed successfully. Start with the root span to see the full request duration.</p></div><dl><dt>Duration</dt><dd id="span-duration">184 ms</dd><dt>Status</dt><dd id="span-status">OK</dd></dl></div>
+    <p class="trace-foot">Illustrative data generated entirely in your browser. No live systems, customer information, or tracking.</p>
+  </div>
+</section>
+<section id="experience" class="section shell">
+  <span id="resume" class="legacy-anchor" aria-hidden="true"></span>
+  <div class="section-heading"><div><p class="eyebrow">My career</p><h2>Experience<span>.</span></h2></div><p>From legacy desktop software to cloud-native systems and mobile apps.</p></div>
+  <div class="experience git-timeline">
+    <div class="experience-row"><div class="date">2026 — PRESENT</div><div><h3>Senior Software Engineer - AI Platform</h3><p class="company">Enterprise AI platform engineering</p><p>Working on enterprise AI platform software, with a focus on backend services, cloud infrastructure, telemetry and observability. The role spans the engineering lifecycle, from design and implementation to testing and safe production delivery.</p></div><div class="role-tags"><span>TypeScript</span><span>Node.js</span><span>Azure</span><span>OpenTelemetry</span></div></div>
+    <div class="experience-row"><div class="date">2026</div><div><h3>Software Development Engineer</h3><p class="company">Cloud-native software</p><p>Built event-driven Rust services on AWS and contributed across the stack. Took ownership of administrator tools, single sign-on integration and file attachment features, with a focus on secure multi-tenant systems and reliable production operation.</p></div><div class="role-tags"><span>Rust</span><span>AWS</span><span>TypeScript</span><span>React</span></div></div>
+    <div class="experience-row"><div class="date">2022 — 2026</div><div><h3>Senior Software Developer</h3><p class="company">Business software and mobile applications</p><p>Developed .NET backend services and mobile applications, delivered third-party integrations, and supported production systems on call. Improved operational workflows, testing and cloud resource management.</p></div><div class="role-tags"><span>C#</span><span>Flutter</span><span>GCP</span></div></div>
+    <div class="experience-row"><div class="date">2015 — 2022</div><div><h3>Software Developer</h3><p class="company">Business and desktop software</p><p>Designed and developed desktop, web and mobile applications, including modernising existing .NET software and supporting customers.</p></div><div class="role-tags"><span>.NET</span><span>SQL</span><span>Xamarin</span></div></div>
+  <div class="experience-row"><div class="date">2015</div><div><h3>Junior Developer</h3><p class="company">Business software</p><p>Joined through a Bachelor of Computing Systems internship, helping convert a legacy desktop application into a C#/.NET web application.</p></div><div class="role-tags"><span>C#</span><span>SQL</span><span>Web development</span></div></div>
+    <div class="experience-row"><div class="date">2014 — 2015</div><div><h3>Software Developer</h3><p class="company">Environmental data software</p><p>Early-career development of desktop applications and data-import tools.</p></div><div class="role-tags"><span>C++</span><span>Desktop</span></div></div>
+  </div>
+</section>
+<section id="about" class="section shell about">
+  <div><p class="eyebrow">A little about me</p><h2>How I work<span>.</span></h2><p class="lead">I like understanding how things fit together, then making them simpler, more secure and easier to maintain.</p><p>My experience spans backend services, infrastructure as code, mobile development and production support. I care about secure systems, good observability and software that is straightforward to test and maintain. I use AI to explore solutions and speed up development, while reviewing and validating the work myself.</p><div class="education"><span>Education</span><p>Postgraduate Diploma in Information Technology<br>Bachelor of Computing Systems</p><small>New Zealand</small></div></div>
+  <div class="skill-panel"><span id="expertise" class="legacy-anchor" aria-hidden="true"></span><h3>What I work with</h3><div class="skill-row"><h4>Backend, APIs &amp; data</h4><p>TypeScript, Node.js, Rust, C#/.NET, REST, GraphQL, Smithy, SQL Server, MySQL, Entity Framework</p></div><div class="skill-row"><h4>Cloud &amp; infrastructure</h4><p>Azure, AWS (Lambda, DynamoDB, S3, API Gateway, EventBridge, CDK), GCP Cloud Functions, Docker, GitHub Actions, infrastructure as code</p></div><div class="skill-row"><h4>Identity &amp; security</h4><p>Single sign-on, OAuth, JWT, AWS Cognito, secure multi-tenant systems</p></div><div class="skill-row"><h4>Observability &amp; reliability</h4><p>OpenTelemetry, telemetry, event-driven systems, automated testing, production support</p></div><div class="skill-row"><h4>Web &amp; mobile</h4><p>React, Flutter/Dart, Xamarin, Appium, Java-based mobile tests</p></div><div class="skill-row"><h4>Developer tooling</h4><p>Python, PowerShell, Jenkins, workflow automation, AI-assisted engineering, independent review and validation</p></div></div>
+</section>
+<section id="testimonials" class="section shell reviews-section"><div class="section-heading"><div><p class="eyebrow">Kind words</p><h2>What people say<span>.</span></h2></div><p>Selected feedback from people I have worked with. Names are omitted for privacy.</p></div><div class="testimonial-carousel" role="region" aria-label="Testimonials carousel">
+  <div class="carousel-controls" id="review-controls" hidden>
+    <button type="button" id="review-prev" aria-controls="review-track" aria-disabled="true">Previous</button>
+    <span id="review-position" aria-live="polite" aria-atomic="true">1 of 6</span>
+    <button type="button" id="review-next" aria-controls="review-track" aria-disabled="false">Next</button>
+  </div>
+  <div class="review-grid review-track" id="review-track" tabindex="0" aria-label="Scroll to read all six testimonials">
+<article class="quote-card"><blockquote>“She has a really good technical knowledge and never disappointed, and did I already say that she is also very adaptable?”</blockquote><p>LinkedIn recommendation · excerpt</p></article>
+<article class="quote-card"><blockquote>“Nicole takes her work seriously. While her offbeat humour lights up the office, she cares about writing quality code to solve difficult problems.”</blockquote><p>LinkedIn recommendation · excerpt</p></article>
+<article class="quote-card"><blockquote>“Exceptional work, deep understanding of QA and proactive communication. Highly recommend!”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+<article class="quote-card"><blockquote>“Nicole was great to work with, there was clear communication and work was delivered on the expected deadline.”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+<article class="quote-card"><blockquote>“Your diligence and attention to detail truly made a difference.”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+<article class="quote-card"><blockquote>“She really knows her stuff, is polite, pays attention to detail and always responds on time.”</blockquote><p>Client feedback via Fiverr · excerpt</p></article>
+  </div>
+</div></section>
+<section id="contact" class="contact shell"><div><p class="eyebrow">Say hello</p><h2>Let's connect<span>.</span></h2><p>Always happy to chat about software, open source and interesting engineering problems.</p></div><div class="contact-links"><a class="button primary" href="mailto:contact@nicolebenfell.com">Send an email</a><a class="button outline" href="https://www.linkedin.com/in/nicolebenfell/">LinkedIn</a><a class="button outline" href="https://github.com/iamvanillabear">GitHub</a></div></section>
+</main>
+<footer class="shell footer"><span>© Nicole Benfell</span><span>Built with care in New Zealand</span><button type="button" class="cat-secret" id="cat-secret" aria-label="Discover a hidden detail" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="32" height="32" shape-rendering="crispEdges"><path fill="currentColor" d="M4 3h3v3h6V3h3v3h1v9H3V6h1z"/><path fill="#181222" d="M6 9h2v2H6zm6 0h2v2h-2zm-3 3h2v1H9z"/><path fill="currentColor" d="M4 15h12v2H4z"/></svg></button><span id="cat-reveal" hidden>🐾 Cat approved. Probably.</span></footer>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/playground.js" defer></script>
+</body>
 </html>

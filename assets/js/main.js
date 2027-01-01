@@ -1,245 +1,92 @@
-/**
-* Template Name: DevFolio
-* Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
-(function() {
-  "use strict";
-
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+(() => {
+  'use strict';
+  const portrait = document.querySelector('.portrait-card img');
+  function showPortraitFallback() {
+    portrait.hidden = true;
+    portrait.parentElement.classList.add('fallback');
   }
+  portrait.addEventListener('error', showPortraitFallback);
+  if (portrait.complete && !portrait.naturalWidth) showPortraitFallback();
 
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
-
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
-
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const button = document.querySelector('.motion-toggle');
+  const typed = document.querySelector('#typed-specialty');
+  const labels = ['Backend engineering', 'AI platform engineering', 'Cloud development', 'Observability', 'Developer tooling', 'Mobile apps'];
+  let paused = preference.matches;
+  let timer;
+  let word = 0, n = labels[0].length, deleting = true;
+  function tick() {
+    if (paused || document.hidden) return;
+    const item = labels[word];
+    n += deleting ? -1 : 1;
+    typed.textContent = item.slice(0, n);
+    if (deleting && n === 0) {
+      deleting = false;
+      word = (word + 1) % labels.length;
+      timer = setTimeout(tick, 180);
+    } else if (!deleting && n === item.length) {
+      deleting = true;
+      timer = setTimeout(tick, 2000);
+    } else {
+      timer = setTimeout(tick, deleting ? 37 : 65);
     }
   }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
-
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
+  function setPaused(value) {
+    paused = value;
+    clearTimeout(timer);
+    document.documentElement.classList.toggle('motion-paused', paused);
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Resume motion' : 'Pause motion';
+    button.title = button.textContent;
+    if (paused) typed.textContent = labels[word];
+    else { n = labels[word].length; deleting = true; timer = setTimeout(tick, 1500); }
   }
-  window.addEventListener('load', aosInit);
-
-  /**
-   * Init typed.js
-   */
-  const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
-    let typed_strings = selectTyped.getAttribute('data-typed-items');
-    typed_strings = typed_strings.split(',');
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
-    });
-  }
-
-  /**
-   * Animate the skills items on reveal
-   */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
-      }
-    });
+  button.addEventListener('click', () => setPaused(!paused));
+  preference.addEventListener('change', event => setPaused(event.matches));
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (!paused && !document.hidden) timer = setTimeout(tick, 600);
   });
-
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
-   * Frequently Asked Questions Toggle
-   */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
-    });
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
+  setPaused(paused);
+  if ('IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          reveals.unobserve(entry.target);
+        }
       }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
-
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
+    }, { threshold: 0.08 });
+    for (const section of document.querySelectorAll('.section')) {
+      const elements = section.querySelectorAll('.section-heading, .project, .experience-row');
+      if (!elements.length) continue;
+      section.classList.add('reveal-enabled');
+      for (const element of elements) reveals.observe(element);
     }
-  });
-
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
-    })
+    document.addEventListener('focusin', event => {
+      event.target.closest('.project, .experience-row, .section-heading')?.classList.add('is-visible');
+    });
   }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
-  
-  
-document.addEventListener("DOMContentLoaded", async () => {
-  try {
-    const response = await fetch("assets/data/testimonials.json");
-    const testimonials = await response.json();
-    const wrapper = document.getElementById("testimonials-wrapper");
-
-    wrapper.innerHTML = testimonials.map(t => `
-      <div class="swiper-slide">
-        <div class="testimonial-item">
-          <img src="${t.avatar}" class="testimonial-img" alt="${t.name}">
-          <h3>${t.name}</h3>
-          <h4>${t.title}</h4>
-          <div class="stars">
-            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            <i class="bi bi-star-fill"></i>
-          </div>
-          <p>
-            <i class="bi bi-quote quote-icon-left"></i>
-            <span>${t.quote}</span>
-            <i class="bi bi-quote quote-icon-right"></i>
-          </p>
-        </div>
-      </div>
-    `).join("");
-  } catch (err) {
-    console.error("Failed to load testimonials:", err);
+  const reading = document.querySelector('.reading-progress');
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  function updateScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    reading.style.width = max > 0 ? Math.min(100, 100 * window.scrollY / max) + '%' : '0%';
+    let active = -1;
+    sections.forEach((section, i) => {
+      if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.4) active = i;
+    });
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   }
-});
-
-
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (!queued) requestAnimationFrame(() => { queued = false; updateScroll(); });
+    queued = true;
+  }, { passive: true });
+  window.addEventListener('resize', updateScroll);
+  updateScroll();
 })();
-
-
